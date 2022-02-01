@@ -168,6 +168,12 @@ show table status from [db name]; // detailed db info
    ```
    select * from user where user_id = 1;
    // if outputs the row where user_id is 1
+
+   select name, address 
+   from Employee, Department
+   where Dpt_name = "Research" AND Dpt_no = Dno;
+   // serarch the people that work in reserach department
+   //  it has two tble, using dno to connect them
    ```
    - `IMPORTANT` **where clause**
       - AND / OR to set multiple conditions
