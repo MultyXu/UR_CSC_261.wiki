@@ -173,12 +173,72 @@ show table status from [db name]; // detailed db info
    from Employee, Department
    where Dpt_name = "Research" AND Dpt_no = Dno;
    // serarch the people that work in reserach department
-   //  it has two tble, using dno to connect them
+   //  it has two tble, using dno (joint attribute) to connect them
    ```
    - `IMPORTANT` **where clause**
       - AND / OR to set multiple conditions
       - all 操作符用于cs比较的都work
       - [column] [operater] [condition]
+    - Duplicates
+      ```
+      select all salary from employee; // all elements 
+
+      selet distinct salary from employee; // only distinct
+      ```
+   - Ambiguities  
+      > If attributes in different tables have the same name, using "`.`" to specify the table.
+      ```
+      select Fname, Employee.Name, Address
+      from Employee, Department
+      where Department.Name="research"
+         and Department.Dnumber=Employee.Dnumber;
+      ```
+   - Union 
+      > Union combines two SQL select command together to from one table result.
+      ```
+      /* 
+      Make a list of all project numbers for projects that involve an employee whose last name is "Smith", either as a workder or as a manager of the department that controls the project
+      */
+
+      (select distinct Pnumber
+      from Employee, Department, Project 
+      where Fname="Smith" and Dnum=Dnumber and Mgr_ssn=Ssn)
+      Union
+      (select distinct Pnumber
+      from Employee, Works_on, Project
+      where Fname="Smith" and Essn=Ssn and Pnumber=Pno)
+      ```
+   - Arithmetic Operators
+      - addition 
+      - subtraction 
+      - multiplication 
+      - division
+      ``` 
+      // show resulting salaries if every employee working on the "ProductX" project is given a 10 percent raise. 
+      
+      select Fname, Lname, 1.1*salary as Increased_sal
+      from Employee as E, Works_On as W, Project as P
+      where E.Ssn=W.Essn and W.Pno=P.Pnumber and P.Pname="ProductX";
+      ```
+   - Between 
+      > It select the data between two numberes
+   - Order by 
+      > can chagne the order according to multiple attributes
+      ```
+      /*
+      Retrieve a list of employees and the projects they are working on, ordered by department and, whithin each department, ordered alphabetically by last name, then first name. 
+      */
+
+      select D.Dname, E.Lname, E.Fname, P.Pname 
+      from Department D, Works_on W, Project P, Employee E
+      where E.Ssn=W.Essn and W.Pno=P.Pnumber and P.Dnum=D.Dnumber
+      order by D.Dname, E.Lname, E.Fname;
+
+      // chagne oerder 
+      order by D.Dname DESC, E.Lname ASC, E.Fname ASC;
+      ```
+
+      
 
 3. **Modify data**
    ```
