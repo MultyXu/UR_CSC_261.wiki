@@ -63,13 +63,15 @@ describe [table] // show table structure
    use [db name];
    ```
 ---
-## Some frequent use data type
+## Some frequent use data type  
+Can refer to [this link](https://www.w3schools.com/sql/sql_datatypes.asp)
 1. **number**
    1. bigint
    2. int 
    3. smallint 
    4. tinyint 
    5. bit
+   6. Decimal(4,2)
 2. **Character string** 
    1. char(n) [fix length]
    2. varchar(N) [variable length]
@@ -94,7 +96,7 @@ describe [table] // show table structure
 ## Table commands
 1. **check all data in a table**
    ```
-   select * from [table name]
+   SELECT * from [table name]
    ```
    - To see all the columns and data types of a tables in the used db
       ```
@@ -136,9 +138,9 @@ describe [table] // show table structure
    ```
 
 5. **change the existing table**
-   >it start with `alter` to select the table, and add other command for modification.
+   >it start with `alter` to  SELECT the table, and add other command for modification.
    ```
-   // select which table you want to alter
+   // SELECT which table you want to alter
    alter table [table name] 
       -> // then + one/multiple  comand below
    ```  
@@ -177,7 +179,7 @@ describe [table] // show table structure
 2. `IMPORTANT` **Search data**  
    The basic structure:
    ```
-   select [column name / *] // '*' for all data
+   SELECT [column name / *] // '*' for all data
    from [table name]
    where [search condition] // IMPORTANT & USEFUL
    limit [number of returned record] 
@@ -185,10 +187,10 @@ describe [table] // show table structure
    ```
    *an example*
    ```
-   select * from user where user_id = 1;
+   SELECT * from user where user_id = 1;
    // if outputs the row where user_id is 1
 
-   select name, address 
+   SELECT name, address 
    from Employee, Department
    where Dpt_name = "Research" AND Dpt_no = Dno;
    // serarch the people that work in reserach department
@@ -200,32 +202,32 @@ describe [table] // show table structure
       - [column] [operater] [condition]
     - Duplicates
       ```
-      select all salary from employee; // all elements 
+      SELECT all salary from employee; // all elements 
 
       selet distinct salary from employee; // only distinct
       ```
    - Ambiguities  
       > If attributes in different tables have the same name, using "`.`" to specify the table.
       ```
-      select Fname, Employee.Name, Address
+      SELECT Fname, Employee.Name, Address
       from Employee, Department
       where Department.Name="research"
          and Department.Dnumber=Employee.Dnumber;
       ```
-   - Union 
-      > Union combines two SQL select command together to from one table result.
+   - Union, except, intersect
+      > Union combines two SQL   SELECT command together to from one table result.
       ```
       /* 
       Make a list of all project numbers for projects that involve an employee whose last name is "Smith", either as a workder or as a manager of the department that controls the project
       */
 
-      (select distinct Pnumber
+         SELECT distinct Pnumber
       from Employee, Department, Project 
       where Fname="Smith" and Dnum=Dnumber and Mgr_ssn=Ssn)
       
       Union
 
-      (select distinct Pnumber
+         SELECT distinct Pnumber
       from Employee, Works_on, Project
       where Fname="Smith" and Essn=Ssn and Pnumber=Pno)
       ```
@@ -237,14 +239,14 @@ describe [table] // show table structure
       ``` 
       // show resulting salaries if every employee working on the "ProductX" project is given a 10 percent raise. 
       
-      select Fname, Lname, 1.1*salary as Increased_sal
+      SELECT Fname, Lname, 1.1*salary as Increased_sal
       from Employee as E, Works_On as W, Project as P
       where E.Ssn=W.Essn and W.Pno=P.Pnumber and P.Pname="ProductX";
       ```
    - Between 
-      > It select the data between two numberes
+      > It  SELECT the data between two numberes
       ```
-      select *
+      SELECT *
       from Employee 
       where (salary between 3000 and 5000) and Dno=5;
       ```
@@ -256,13 +258,21 @@ describe [table] // show table structure
       Retrieve a list of employees and the projects they are working on, ordered by department and, whithin each department, ordered alphabetically by last name, then first name. 
       */
 
-      select D.Dname, E.Lname, E.Fname, P.Pname 
+      SELECT D.Dname, E.Lname, E.Fname, P.Pname 
       from Department D, Works_on W, Project P, Employee E
       where E.Ssn=W.Essn and W.Pno=P.Pnumber and P.Dnum=D.Dnumber
       order by D.Dname, E.Lname, E.Fname;
 
       // chagne oerder 
       order by D.Dname DESC, E.Lname ASC, E.Fname ASC;
+      ```
+   - IN  
+      check [MySQL doc](https://dev.mysql.com/doc/refman/8.0/en/select.html) or [Third party explain](https://www.mysqltutorial.org/mysql-basics/mysql-in/)  
+      Check whether the value is in a list of values
+      ```
+      SELECT cities 
+      FROM world
+      WHERE country IN ("USA, "China");
       ```
 
       
@@ -281,7 +291,7 @@ describe [table] // show table structure
 
 5. Use `like` to search value with specific word
    ```
-   select [some filed] from [table name]
+   SELECT [some filed] from [table name]
    where [filed 1] like "[% formate]";
 
    '%a'     //以a结尾的数据
