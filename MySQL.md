@@ -25,7 +25,26 @@ use [db name];
 ```
 show tables;
 show table status from [db name]; // detailed db info
+describe [table] // show table structure
 ```
+---
+
+## User creation & privilage
+1. create user with passward   
+   see [user document](https://dev.mysql.com/doc/refman/5.7/en/create-user.html) for more detail 
+   ```
+   create '[username]'@'localhost' identified by '[passward]';
+   ```
+2. grant privilage  
+   see [grant document](https://dev.mysql.com/doc/refman/5.7/en/grant.html)
+   ```
+   grant [some privilage] on [something] to [somebody];
+   ```
+3. revoke privilage
+   see [revoke document](https://dev.mysql.com/doc/refman/5.7/en/revoke.html)
+   ```
+   revoke [some privilage] on [something] from [somebody];
+   ```
 ---
 
 ## Databases commands
@@ -203,7 +222,9 @@ show table status from [db name]; // detailed db info
       (select distinct Pnumber
       from Employee, Department, Project 
       where Fname="Smith" and Dnum=Dnumber and Mgr_ssn=Ssn)
+      
       Union
+
       (select distinct Pnumber
       from Employee, Works_on, Project
       where Fname="Smith" and Essn=Ssn and Pnumber=Pno)
@@ -222,6 +243,12 @@ show table status from [db name]; // detailed db info
       ```
    - Between 
       > It select the data between two numberes
+      ```
+      select *
+      from Employee 
+      where (salary between 3000 and 5000) and Dno=5;
+      ```
+
    - Order by 
       > can chagne the order according to multiple attributes
       ```
